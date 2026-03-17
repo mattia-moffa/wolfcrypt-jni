@@ -33,7 +33,7 @@ JNIEXPORT jboolean JNICALL Java_com_wolfssl_wolfcrypt_FeatureDetect_Md5Enabled
 {
     (void)env;
     (void)jcl;
-#ifndef NO_MD5
+#if !defined(NO_MD5) && FIPS_VERSION_LT(5,2)
     return JNI_TRUE;
 #else
     return JNI_FALSE;
